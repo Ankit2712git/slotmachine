@@ -1,0 +1,20 @@
+{
+  "name": "SlotMachine.UI",
+  "rootNamespace": "SlotMachine.UI",
+  "references": [
+    "SlotMachine.Core",
+    "SlotMachine.Data",
+    "SlotMachine.Runtime",
+    "SlotMachine.Audio",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

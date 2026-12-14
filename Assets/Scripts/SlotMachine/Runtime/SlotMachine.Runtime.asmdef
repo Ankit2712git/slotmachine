@@ -3,7 +3,9 @@
   "rootNamespace": "SlotMachine.Runtime",
   "references": [
     "SlotMachine.Core",
-    "SlotMachine.Data"
+    "SlotMachine.Data",
+    "SlotMachine.Audio",
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
