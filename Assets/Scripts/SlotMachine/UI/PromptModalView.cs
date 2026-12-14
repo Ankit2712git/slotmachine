@@ -20,11 +20,6 @@ namespace SlotMachine.UI
         private Action _onYes;
         private Action _onNo;
 
-        private void Awake()
-        {
-            if (_root != null) _root.SetActive(false);
-        }
-
         private void OnEnable()
         {
             _yesButton?.onClick.AddListener(HandleYes);

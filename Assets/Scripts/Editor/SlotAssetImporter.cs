@@ -32,8 +32,8 @@ namespace SlotMachine.Editor
         private static void ConfigureSingleSprites()
         {
             ConfigureSingleSprite("bg_gradient.png", FilterMode.Bilinear, Vector4.zero, false);
-            ConfigureSingleSprite("popup.png", FilterMode.Bilinear, new Vector4(120f, 120f, 120f, 120f), false);
-            ConfigureSingleSprite("slot_machine_Middle_box.png", FilterMode.Bilinear, new Vector4(56f, 56f, 56f, 56f), false);
+            ConfigureSingleSprite("popup.png", FilterMode.Bilinear, new Vector4(135f, 125f, 135f, 125f), false);
+            ConfigureSingleSprite("slot_machine_Middle_box.png", FilterMode.Bilinear, new Vector4(74f, 64f, 74f, 64f), false);
 
             for (int i = 1; i <= 5; i++)
             {

@@ -19,11 +19,6 @@ namespace SlotMachine.UI
         [SerializeField] private TMP_Text[] _symbolLabels = new TMP_Text[4];
         [SerializeField] private TMP_Text _footerStatsText;
 
-        private void Awake()
-        {
-            if (_root != null) _root.SetActive(false);
-        }
-
         private void OnEnable()
         {
             _closeButton?.onClick.AddListener(Close);

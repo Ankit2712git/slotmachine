@@ -471,51 +471,51 @@ namespace SlotMachine.Editor
             topRt.anchoredPosition = new Vector2(0f, -18f);
 
             // Credits pill (Top Left)
-            GameObject creditsBox = CreatePanelBox("CreditsPanel", topBar.transform, new Vector2(310f, 82f), "slot_machine_Middle_box.png");
+            GameObject creditsBox = CreatePanelBox("CreditsPanel", topBar.transform, new Vector2(320f, 96f), "slot_machine_Middle_box.png", 2.6f);
             var credRt = creditsBox.GetComponent<RectTransform>();
             credRt.anchorMin = new Vector2(0f, 0.5f);
             credRt.anchorMax = new Vector2(0f, 0.5f);
             credRt.pivot = new Vector2(0f, 0.5f);
-            credRt.anchoredPosition = new Vector2(40f, 0f);
+            credRt.anchoredPosition = new Vector2(36f, 0f);
 
-            CreateTmpLabel("CreditsCaption", creditsBox.transform, "CREDITS", 16f, Palette.AccentGold, new Vector2(0f, 18f), new Vector2(260f, 24f), FontStyles.Bold);
-            TMP_Text balanceText = CreateTmpLabel("BalanceValue", creditsBox.transform, "1,000 G", 30f, Palette.TextPrimary, new Vector2(0f, -12f), new Vector2(260f, 38f), FontStyles.Bold);
+            CreateTmpLabel("CreditsCaption", creditsBox.transform, "CREDITS", 15f, Palette.AccentGold, new Vector2(0f, 18f), new Vector2(240f, 22f), FontStyles.Bold);
+            TMP_Text balanceText = CreateTmpLabel("BalanceValue", creditsBox.transform, "1,000 G", 28f, Palette.TextPrimary, new Vector2(0f, -12f), new Vector2(240f, 36f), FontStyles.Bold);
 
             // Free spins badge (next to Credits)
-            GameObject fsRoot = CreatePanelBox("FreeSpinsBadge", topBar.transform, new Vector2(260f, 64f), "slot_machine_Middle_box.png");
+            GameObject fsRoot = CreatePanelBox("FreeSpinsBadge", topBar.transform, new Vector2(270f, 78f), "slot_machine_Middle_box.png", 2.8f);
             var fsRt = fsRoot.GetComponent<RectTransform>();
             fsRt.anchorMin = new Vector2(0f, 0.5f);
             fsRt.anchorMax = new Vector2(0f, 0.5f);
             fsRt.pivot = new Vector2(0f, 0.5f);
-            fsRt.anchoredPosition = new Vector2(368f, 0f);
-            fsRoot.GetComponent<UnityEngine.UI.Image>().color = Palette.BonusCyan;
-            TMP_Text fsText = CreateTmpLabel("FreeSpinsText", fsRoot.transform, "FREE SPINS: 0", 20f, Palette.TextPrimary, Vector2.zero, new Vector2(230f, 40f), FontStyles.Bold);
+            fsRt.anchoredPosition = new Vector2(370f, 0f);
+            fsRoot.GetComponent<UnityEngine.UI.Image>().color = new Color(0.55f, 0.95f, 1f, 1f);
+            TMP_Text fsText = CreateTmpLabel("FreeSpinsText", fsRoot.transform, "FREE SPINS: 0", 18f, Palette.TextPrimary, Vector2.zero, new Vector2(210f, 36f), FontStyles.Bold);
             fsRoot.SetActive(false);
 
             // Right utility buttons: Paytable, Sound, Reset (X)
-            UnityEngine.UI.Button paytableBtn = CreateStyledPillButton("PaytableButton", topBar.transform, "PAYTABLE", new Vector2(185f, 66f), Palette.PanelIndigo, Palette.AccentGold);
+            UnityEngine.UI.Button paytableBtn = CreateStyledPillButton("PaytableButton", topBar.transform, "PAYTABLE", new Vector2(205f, 76f), new Color(0.75f, 0.72f, 1f, 1f), Palette.AccentGold, 2.8f);
             var payRt = paytableBtn.GetComponent<RectTransform>();
             payRt.anchorMin = new Vector2(1f, 0.5f);
             payRt.anchorMax = new Vector2(1f, 0.5f);
             payRt.pivot = new Vector2(1f, 0.5f);
-            payRt.anchoredPosition = new Vector2(-315f, 0f);
+            payRt.anchoredPosition = new Vector2(-325f, 0f);
 
-            UnityEngine.UI.Button soundBtn = CreateStyledPillButton("SoundButton", topBar.transform, "SFX: ON", new Vector2(160f, 66f), Palette.PanelIndigo, Palette.TextPrimary);
+            UnityEngine.UI.Button soundBtn = CreateStyledPillButton("SoundButton", topBar.transform, "SFX: ON", new Vector2(175f, 76f), new Color(0.75f, 0.72f, 1f, 1f), Palette.TextPrimary, 2.8f);
             var sndRt = soundBtn.GetComponent<RectTransform>();
             sndRt.anchorMin = new Vector2(1f, 0.5f);
             sndRt.anchorMax = new Vector2(1f, 0.5f);
             sndRt.pivot = new Vector2(1f, 0.5f);
-            sndRt.anchoredPosition = new Vector2(-135f, 0f);
+            sndRt.anchoredPosition = new Vector2(-132f, 0f);
             TMP_Text soundLabel = soundBtn.GetComponentInChildren<TMP_Text>();
 
             UnityEngine.UI.Button resetBtn = CreateSpriteSwapButton(
-                "ResetButton", topBar.transform, new Vector2(72f, 72f),
+                "ResetButton", topBar.transform, new Vector2(74f, 74f),
                 "slot_machine_buttons-02.png", "Close_Normal", "Close_Hover", "Close_Pressed", "Close_Disabled");
             var rstRt = resetBtn.GetComponent<RectTransform>();
             rstRt.anchorMin = new Vector2(1f, 0.5f);
             rstRt.anchorMax = new Vector2(1f, 0.5f);
             rstRt.pivot = new Vector2(1f, 0.5f);
-            rstRt.anchoredPosition = new Vector2(-40f, 0f);
+            rstRt.anchoredPosition = new Vector2(-36f, 0f);
 
             return (balanceText, fsRoot, fsText, soundLabel, paytableBtn, soundBtn, resetBtn);
         }
@@ -538,35 +538,38 @@ namespace SlotMachine.Editor
             betDecBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(-710f, 0f);
 
             // Bet Display Box
-            GameObject betBox = CreatePanelBox("BetBox", deck.transform, new Vector2(210f, 88f), "slot_machine_Middle_box.png");
+            GameObject betBox = CreatePanelBox("BetBox", deck.transform, new Vector2(225f, 96f), "slot_machine_Middle_box.png", 2.6f);
             betBox.GetComponent<RectTransform>().anchoredPosition = new Vector2(-555f, 0f);
-            CreateTmpLabel("BetCaption", betBox.transform, "BET", 16f, Palette.AccentGold, new Vector2(0f, 18f), new Vector2(180f, 24f), FontStyles.Bold);
-            TMP_Text betText = CreateTmpLabel("BetValue", betBox.transform, "50 G", 28f, Palette.TextPrimary, new Vector2(0f, -12f), new Vector2(180f, 36f), FontStyles.Bold);
+            CreateTmpLabel("BetCaption", betBox.transform, "BET", 15f, Palette.AccentGold, new Vector2(0f, 18f), new Vector2(160f, 22f), FontStyles.Bold);
+            TMP_Text betText = CreateTmpLabel("BetValue", betBox.transform, "50 G", 26f, Palette.TextPrimary, new Vector2(0f, -12f), new Vector2(160f, 34f), FontStyles.Bold);
 
             // Bet Increase Arrow
             UnityEngine.UI.Button betIncBtn = CreateSpriteSwapButton(
                 "BetIncreaseButton", deck.transform, new Vector2(78f, 78f),
                 "slot_machine_buttons-03.png", "Right_Normal", "Right_Hover", "Right_Pressed", "Right_Disabled");
-            betIncBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(-400f, 0f);
+            betIncBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(-395f, 0f);
 
             // Max Bet Button
-            UnityEngine.UI.Button maxBetBtn = CreateStyledPillButton("MaxBetButton", deck.transform, "MAX", new Vector2(110f, 74f), Palette.PanelIndigo, Palette.AccentGold);
-            maxBetBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(-285f, 0f);
+            UnityEngine.UI.Button maxBetBtn = CreateStyledPillButton("MaxBetButton", deck.transform, "MAX", new Vector2(130f, 82f), new Color(0.75f, 0.72f, 1f, 1f), Palette.AccentGold, 2.8f);
+            maxBetBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(-275f, 0f);
 
             // Center Status Banner
-            GameObject statusBox = CreatePanelBox("StatusBanner", deck.transform, new Vector2(540f, 94f), "slot_machine_Middle_box.png");
-            statusBox.GetComponent<RectTransform>().anchoredPosition = new Vector2(75f, 0f);
-            TMP_Text statusText = CreateTmpLabel("StatusText", statusBox.transform, "PULL LEVER OR PRESS SPIN", 24f, Palette.TextPrimary, Vector2.zero, new Vector2(490f, 68f), FontStyles.Bold);
+            GameObject statusBox = CreatePanelBox("StatusBanner", deck.transform, new Vector2(580f, 102f), "slot_machine_Middle_box.png", 2.6f);
+            statusBox.GetComponent<RectTransform>().anchoredPosition = new Vector2(90f, 0f);
+            TMP_Text statusText = CreateTmpLabel("StatusText", statusBox.transform, "PULL LEVER OR PRESS SPIN", 22f, Palette.TextPrimary, Vector2.zero, new Vector2(490f, 56f), FontStyles.Bold);
 
             // Double Up 2x Button (hidden unless a win is active)
-            UnityEngine.UI.Button doubleUpBtn = CreateStyledPillButton("DoubleUpButton", deck.transform, "2x GAMBLE", new Vector2(175f, 82f), Palette.AccentOrange, Palette.TextPrimary);
-            doubleUpBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(465f, 0f);
+            UnityEngine.UI.Button doubleUpBtn = CreateStyledPillButton("DoubleUpButton", deck.transform, "2x GAMBLE", new Vector2(195f, 88f), new Color(1f, 0.72f, 0.35f, 1f), Palette.TextPrimary, 2.6f);
+            doubleUpBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(490f, 0f);
             doubleUpBtn.gameObject.SetActive(false);
 
             // Main SPIN Button
-            UnityEngine.UI.Button spinBtn = CreateStyledPillButton("SpinButton", deck.transform, "SPIN", new Vector2(220f, 90f), Palette.AccentGold, Palette.PanelDark);
-            spinBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(695f, 0f);
-            spinBtn.GetComponentInChildren<TMP_Text>().fontSize = 34f;
+            UnityEngine.UI.Button spinBtn = CreateStyledPillButton("SpinButton", deck.transform, "SPIN", new Vector2(235f, 98f), new Color(0.35f, 1f, 0.65f, 1f), Palette.TextPrimary, 2.5f);
+            spinBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(725f, 0f);
+            TMP_Text spinLabel = spinBtn.GetComponentInChildren<TMP_Text>();
+            spinLabel.fontSize = 32f;
+            spinLabel.outlineWidth = 0.22f;
+            spinLabel.outlineColor = Color.black;
 
             return (betDecBtn, betText, betIncBtn, maxBetBtn, statusText, spinBtn, doubleUpBtn);
         }
@@ -583,7 +586,7 @@ namespace SlotMachine.Editor
         private static PaytableModalView CreatePaytableModal(Transform parent)
         {
             GameObject backdrop = CreateModalBackdrop("PaytableModal", parent);
-            GameObject panel = CreatePanelBox("PaytableCard", backdrop.transform, new Vector2(1140f, 660f), "popup.png");
+            GameObject panel = CreatePanelBox("PaytableCard", backdrop.transform, new Vector2(1140f, 660f), "popup.png", 1.6f);
 
             CreateTmpLabel("PaytableTitle", panel.transform, "PAYTABLE & BONUS RULES", 38f, Palette.AccentGold, new Vector2(0f, 245f), new Vector2(820f, 54f), FontStyles.Bold);
 
@@ -614,7 +617,7 @@ namespace SlotMachine.Editor
                 icons[i].preserveAspect = true;
                 icons[i].raycastTarget = false;
 
-                labels[i] = CreateTmpLabel("RuleText", row.transform, "Symbol Rule", 24f, Palette.TextPrimary, new Vector2(40f, 0f), new Vector2(810f, 54f), FontStyles.Bold);
+                labels[i] = CreateTmpLabel("RuleText", row.transform, "Symbol Rule", 19.5f, Palette.TextPrimary, new Vector2(54f, 0f), new Vector2(860f, 54f), FontStyles.Bold);
                 labels[i].alignment = TextAlignmentOptions.Left;
             }
 
@@ -629,7 +632,7 @@ namespace SlotMachine.Editor
         private static PromptModalView CreatePromptModal(Transform parent)
         {
             GameObject backdrop = CreateModalBackdrop("PromptModal", parent);
-            GameObject panel = CreatePanelBox("PromptCard", backdrop.transform, new Vector2(920f, 470f), "popup.png");
+            GameObject panel = CreatePanelBox("PromptCard", backdrop.transform, new Vector2(920f, 470f), "popup.png", 1.6f);
 
             TMP_Text title = CreateTmpLabel("PromptTitle", panel.transform, "CONFIRM", 36f, Palette.AccentGold, new Vector2(0f, 140f), new Vector2(760f, 52f), FontStyles.Bold);
             TMP_Text body = CreateTmpLabel("PromptBody", panel.transform, "Confirm action?", 26f, Palette.TextPrimary, new Vector2(0f, 24f), new Vector2(760f, 120f), FontStyles.Normal);
@@ -671,19 +674,20 @@ namespace SlotMachine.Editor
             return backdrop;
         }
 
-        private static GameObject CreatePanelBox(string name, Transform parent, Vector2 size, string spriteFile)
+        private static GameObject CreatePanelBox(string name, Transform parent, Vector2 size, string spriteFile, float ppuMultiplier = 1f)
         {
             GameObject go = CreateUiObject(name, parent);
             go.GetComponent<RectTransform>().sizeDelta = size;
             var img = go.AddComponent<UnityEngine.UI.Image>();
             img.sprite = LoadSprite(spriteFile);
             img.type = UnityEngine.UI.Image.Type.Sliced;
+            img.pixelsPerUnitMultiplier = ppuMultiplier;
             img.raycastTarget = false;
             return go;
         }
 
         private static UnityEngine.UI.Button CreateStyledPillButton(
-            string name, Transform parent, string label, Vector2 size, Color fillColor, Color textColor)
+            string name, Transform parent, string label, Vector2 size, Color fillColor, Color textColor, float ppuMultiplier = 2.6f)
         {
             GameObject go = CreateUiObject(name, parent);
             go.GetComponent<RectTransform>().sizeDelta = size;
@@ -691,6 +695,7 @@ namespace SlotMachine.Editor
             var img = go.AddComponent<UnityEngine.UI.Image>();
             img.sprite = LoadSprite("slot_machine_Middle_box.png");
             img.type = UnityEngine.UI.Image.Type.Sliced;
+            img.pixelsPerUnitMultiplier = ppuMultiplier;
             img.color = fillColor;
 
             var btn = go.AddComponent<UnityEngine.UI.Button>();

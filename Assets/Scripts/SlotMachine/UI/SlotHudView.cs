@@ -40,11 +40,13 @@ namespace SlotMachine.UI
 
         private int _displayedBalance;
         private Coroutine _balanceTween;
+        private bool _isEngineWired;
 
         private void Start()
         {
             if (_controller == null || _controller.Engine == null) return;
 
+            WireEngine(true);
             SlotMachineEngine engine = _controller.Engine;
             _displayedBalance = engine.Balance;
             UpdateBalanceLabel(_displayedBalance);
@@ -100,18 +102,18 @@ namespace SlotMachine.UI
 
             if (subscribe)
             {
+                if (_isEngineWired || _controller.Engine == null) return;
+                _isEngineWired = true;
+
                 _controller.SpinStarted += HandleSpinStarted;
                 _controller.SpinCompleted += HandleSpinCompleted;
                 _controller.SuspenseChanged += HandleSuspenseChanged;
                 _controller.RefillPromptRequested += ShowRefillPrompt;
 
-                if (_controller.Engine != null)
-                {
-                    _controller.Engine.BalanceChanged += HandleBalanceChanged;
-                    _controller.Engine.BetChanged += UpdateBetLabel;
-                    _controller.Engine.FreeSpinsChanged += UpdateFreeSpinsBadge;
-                    _controller.Engine.GambleResolved += HandleGambleResolved;
-                }
+                _controller.Engine.BalanceChanged += HandleBalanceChanged;
+                _controller.Engine.BetChanged += UpdateBetLabel;
+                _controller.Engine.FreeSpinsChanged += UpdateFreeSpinsBadge;
+                _controller.Engine.GambleResolved += HandleGambleResolved;
 
                 if (_controller.AudioController != null)
                 {
@@ -120,6 +122,9 @@ namespace SlotMachine.UI
             }
             else
             {
+                if (!_isEngineWired) return;
+                _isEngineWired = false;
+
                 _controller.SpinStarted -= HandleSpinStarted;
                 _controller.SpinCompleted -= HandleSpinCompleted;
                 _controller.SuspenseChanged -= HandleSuspenseChanged;
@@ -250,7 +255,7 @@ namespace SlotMachine.UI
             }
             else
             {
-                SetStatusBanner("TRY AGAIN!", Palette.TextMuted);
+                SetStatusBanner("TRY AGAIN!", Palette.TextPrimary);
             }
         }
 
