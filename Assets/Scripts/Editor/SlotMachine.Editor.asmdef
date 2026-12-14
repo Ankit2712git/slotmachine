@@ -1,0 +1,25 @@
+{
+  "name": "SlotMachine.Editor",
+  "rootNamespace": "SlotMachine.Editor",
+  "references": [
+    "SlotMachine.Core",
+    "SlotMachine.Data",
+    "SlotMachine.Runtime",
+    "SlotMachine.Audio",
+    "SlotMachine.UI",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "Unity.2D.Sprite.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
