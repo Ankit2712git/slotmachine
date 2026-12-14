@@ -152,6 +152,7 @@ namespace SlotMachine.Editor
 
             NamedBuildTarget webgl = NamedBuildTarget.WebGL;
             PlayerSettings.SetManagedStrippingLevel(webgl, ManagedStrippingLevel.Medium);
+            PlayerSettings.SetScriptingDefineSymbols(webgl, "ENABLE_UNITY_COLLECTIONS_CHECKS");
             AssetDatabase.SaveAssets();
         }
 
