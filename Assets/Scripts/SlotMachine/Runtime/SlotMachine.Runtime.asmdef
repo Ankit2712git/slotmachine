@@ -1,0 +1,17 @@
+{
+  "name": "SlotMachine.Runtime",
+  "rootNamespace": "SlotMachine.Runtime",
+  "references": [
+    "SlotMachine.Core",
+    "SlotMachine.Data"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
