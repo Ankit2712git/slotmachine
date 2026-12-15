@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d67c0ece68e2149bcc864687ca39f2, type: 3}
+  m_Name: SlotMachineConfig
+  m_EditorClassIdentifier: SlotMachine.Data::SlotMachine.Data.SlotMachineConfig
+  _startingCredits: 1000
+  _refillAmount: 1000
+  _betOptions: 0a000000190000003200000064000000fa000000
+  _defaultBetIndex: 2
+  _freeSpinWinMultiplier: 2
+  _reelScrollSpeed: 2000
+  _baseSpinDuration: 1.05
+  _reelStopStagger: 0.5
+  _suspenseExtraDuration: 0.65
+  _symbols:
+  - _id: 0
+    _displayName: Cherry
+    _sprite: {fileID: 21300000, guid: 6200698f8b1e68f48b53c1ab6783a7ba, type: 3}
+    _weight: 46
+    _threeOfAKindMultiplier: 5
+    _bonusFreeSpins: 0
+    _accentColor: {r: 0.9411765, g: 0.24313726, b: 0.18431373, a: 1}
+  - _id: 1
+    _displayName: Golden Bell
+    _sprite: {fileID: 21300000, guid: 8c01efdc3dc4f4a4e913997f3bd8c2dc, type: 3}
+    _weight: 24
+    _threeOfAKindMultiplier: 10
+    _bonusFreeSpins: 3
+    _accentColor: {r: 0.96862745, g: 0.70980394, b: 0.16078432, a: 1}
+  - _id: 2
+    _displayName: Triple BAR
+    _sprite: {fileID: 21300000, guid: 401a382ae52d17642867c9c5176ceb24, type: 3}
+    _weight: 18
+    _threeOfAKindMultiplier: 20
+    _bonusFreeSpins: 0
+    _accentColor: {r: 0.54901963, g: 0.6039216, b: 0.72156864, a: 1}
+  - _id: 3
+    _displayName: Lucky 7
+    _sprite: {fileID: 21300000, guid: 7e6e1099fc727564e8337993c80c9059, type: 3}
+    _weight: 12
+    _threeOfAKindMultiplier: 50
+    _bonusFreeSpins: 0
+    _accentColor: {r: 0.9098039, g: 0.43137255, b: 0.105882354, a: 1}

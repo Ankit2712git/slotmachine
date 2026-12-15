@@ -1,0 +1,17 @@
+{
+  "name": "SlotMachine.Audio",
+  "rootNamespace": "SlotMachine.Audio",
+  "references": [
+    "SlotMachine.Core",
+    "SlotMachine.Data"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
